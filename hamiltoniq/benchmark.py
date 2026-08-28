@@ -179,7 +179,7 @@ class Toniq:
         return:
             a list of MinimumEigensolverResult
         """
-        self.ansatz = QAOAAnsatz(self.op, reps=n_layers)
+        self.ansatz = QAOAAnsatz(self.op, reps=n_layers).decompose()
 
         # Optimize ISA circuit for quantum execution
         target = backend.target
